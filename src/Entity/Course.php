@@ -52,6 +52,9 @@ class Course implements \JsonSerializable
     #[ORM\Column(type: "integer", nullable: true)]
     private $lmsTermId;
 
+    #[ORM\ManyToOne(inversedBy: 'courses')]
+    private ?Account $account = null;
+
     // Constructor
     public function __construct()
     {
@@ -377,5 +380,23 @@ class Course implements \JsonSerializable
         $this->lmsTermId = $lmsTermId;
 
         return $this;
+    }
+
+    public function getAccount(): ?Account
+    {
+        return $this->account;
+    }
+
+    public function setAccount(?Account $account): static
+    {
+        $this->account = $account;
+
+        return $this;
+    }
+
+    public function getUserNames(): array
+    {
+        // TODO: This should probably be using the ORM/foreign keys
+        return [];
     }
 }

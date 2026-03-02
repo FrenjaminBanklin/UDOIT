@@ -57,12 +57,19 @@ class Institution implements JsonSerializable
     #[ORM\Column(type: "string", length: 255, nullable: true)]
     private $apiClientSecret;
 
+    /**
+     * @var Collection<int, Account>
+     */
+    #[ORM\OneToMany(mappedBy: 'institution', targetEntity: Account::class)]
+    private Collection $accounts;
+
 
     // Constructor
     public function __construct()
     {
         $this->courses = new ArrayCollection();
         $this->users = new ArrayCollection();
+        $this->accounts = new ArrayCollection();
     }
 
 
@@ -289,5 +296,35 @@ class Institution implements JsonSerializable
             'status' => $this->getStatus(),
             'vanityUrl' => $this->vanityUrl,
         ];
+    }
+
+    /**
+     * @return Collection<int, Account>
+     */
+    public function getAccounts(): Collection
+    {
+        return $this->accounts;
+    }
+
+    public function addAccount(Account $account): static
+    {
+        if (!$this->accounts->contains($account)) {
+            $this->accounts->add($account);
+            $account->setInstitution($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAccount(Account $account): static
+    {
+        if ($this->accounts->removeElement($account)) {
+            // set the owning side to null (unless already changed)
+            if ($account->getInstitution() === $this) {
+                $account->setInstitution(null);
+            }
+        }
+
+        return $this;
     }
 }

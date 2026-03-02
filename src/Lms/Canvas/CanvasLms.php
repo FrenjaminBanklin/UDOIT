@@ -669,7 +669,7 @@ class CanvasLms implements LmsInterface {
      * PROTECTED FUNCTIONS
      **********************/
 
-    protected function getAccountInfo(User $user, $accountId)
+    public function getAccountInfo(User $user, $accountId)
     {
         $url = "accounts/{$accountId}";
         $apiDomain = $this->getApiDomain($user);
@@ -688,7 +688,7 @@ class CanvasLms implements LmsInterface {
         return $response->getContent();
     }
 
-    protected function getSubAccounts(User $user, $accountId)
+    public function getSubAccounts(User $user, $accountId)
     {
         $url = "accounts/{$accountId}/sub_accounts?recursive=true";
         $apiDomain = $this->getApiDomain($user);

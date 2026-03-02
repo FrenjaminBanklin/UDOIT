@@ -7,18 +7,23 @@ use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\Mime\Part\DataPart;
 use Symfony\Component\Mime\Part\Multipart\FormDataPart;
 
+use Psr\Log\LoggerInterface;
+
 class CanvasApi {
 
     protected $session;
     protected $baseUrl;
     protected $httpClient;
 
-    public function __construct($baseUrl, $apiToken)
+    private $explicitDebugChannelLogger;
+
+    public function __construct($baseUrl, $apiToken, LoggerInterface $explicitDebugChannelLogger = null)
     {
         $this->httpClient = HttpClient::create([
             'headers' => ["Authorization: Bearer " . $apiToken],
         ]);
         $this->baseUrl = $baseUrl;
+        $this->explicitDebugChannelLogger = $explicitDebugChannelLogger;
     }
 
     // API call GET
@@ -40,6 +45,10 @@ class CanvasApi {
 
         if (strpos($url, $this->baseUrl) === false) {
             $url = "https://{$this->baseUrl}/api/v1/{$url}";
+        }
+        if ($this->explicitDebugChannelLogger)
+        {
+            $this->explicitDebugChannelLogger->debug('MAKING API CALL WITH URL: '.$url);
         }
 
         $response = $this->httpClient->request('GET', $url, $options);

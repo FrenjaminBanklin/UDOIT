@@ -10,7 +10,7 @@ class CourseUser implements \JsonSerializable {
   #[ORM\Id, ORM\GeneratedValue, ORM\Column(type:'integer')]
   private ?int $id = null;
 
-  #[ORM\ManyToOne(targetEntity: Course::class)]
+  #[ORM\ManyToOne(targetEntity: Course::class, inversedBy: 'users')]
   #[ORM\JoinColumn(nullable:false, onDelete:'CASCADE')]
   private Course $course;
 
